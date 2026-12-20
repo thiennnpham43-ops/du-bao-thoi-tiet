@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--atmos-bg);
+  --color-surface: var(--atmos-surface);
+  --color-surface-2: var(--atmos-surface-2);
+  --color-elevated: var(--atmos-elevated);
+  --color-line: var(--atmos-border);
+  --color-line-strong: var(--atmos-border-strong);
+  --color-ink: var(--atmos-text);
+  --color-ink-2: var(--atmos-text-secondary);
+  --color-ink-muted: var(--atmos-text-muted);
+  --color-accent: var(--atmos-accent);
+  --color-accent-soft: var(--atmos-accent-soft);
+  --color-accent-2: var(--atmos-accent-secondary);
+  --color-temp: var(--atmos-temp);
+  --color-rain: var(--atmos-rain);
+  --color-warn: var(--atmos-warning);
+  --color-crit: var(--atmos-critical);
+  --color-ok: var(--atmos-ok);
+  --font-sans: var(--font-be-vietnam-pro), "Be Vietnam Pro", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root,
+[data-theme="dark"] {
+  --atmos-bg: #070d17;
+  --atmos-surface: #0d1626;
+  --atmos-surface-2: #122036;
+  --atmos-elevated: #172740;
+  --atmos-border: rgba(148, 179, 214, 0.14);
+  --atmos-border-strong: rgba(148, 179, 214, 0.28);
+  --atmos-text: #eef4fb;
+  --atmos-text-secondary: #a1b6cf;
+  --atmos-text-muted: #7b93b0;
+  --atmos-accent: #38bdf8;
+  --atmos-accent-soft: rgba(56, 189, 248, 0.13);
+  --atmos-accent-secondary: #818cf8;
+  --atmos-temp: #f59e0b;
+  --atmos-rain: #60a5fa;
+  --atmos-warning: #fb923c;
+  --atmos-critical: #f87171;
+  --atmos-ok: #34d399;
+  --atmos-tint: rgba(56, 189, 248, 0.045);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --atmos-bg: #f1f5f9;
+  --atmos-surface: #ffffff;
+  --atmos-surface-2: #e7eef6;
+  --atmos-elevated: #ffffff;
+  --atmos-border: rgba(15, 29, 48, 0.11);
+  --atmos-border-strong: rgba(15, 29, 48, 0.22);
+  --atmos-text: #0b1726;
+  --atmos-text-secondary: #3f5570;
+  --atmos-text-muted: #556d89;
+  --atmos-accent: #0284c7;
+  --atmos-accent-soft: rgba(2, 132, 199, 0.1);
+  --atmos-accent-secondary: #4f46e5;
+  --atmos-temp: #d97706;
+  --atmos-rain: #2563eb;
+  --atmos-warning: #ea580c;
+  --atmos-critical: #dc2626;
+  --atmos-ok: #059669;
+  --atmos-tint: rgba(2, 132, 199, 0.035);
+  color-scheme: light;
+}
+
+/* Subtle dynamic weather atmosphere tint when enabled */
+[data-weather-tint="clear"][data-theme="dark"] {
+  --atmos-tint: rgba(56, 189, 248, 0.07);
+}
+[data-weather-tint="sunset"][data-theme="dark"] {
+  --atmos-tint: rgba(245, 158, 11, 0.065);
+}
+[data-weather-tint="rain"][data-theme="dark"],
+[data-weather-tint="heavy_rain"][data-theme="dark"] {
+  --atmos-tint: rgba(59, 130, 246, 0.08);
+}
+[data-weather-tint="thunderstorm"][data-theme="dark"] {
+  --atmos-tint: rgba(129, 140, 248, 0.08);
+}
+[data-weather-tint="snow"][data-theme="dark"] {
+  --atmos-tint: rgba(203, 213, 225, 0.06);
+}
+[data-weather-tint="fog"][data-theme="dark"] {
+  --atmos-tint: rgba(148, 163, 184, 0.065);
+}
+
+html,
+body {
+  background-color: var(--atmos-bg);
+  color: var(--atmos-text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--atmos-bg);
+  background-image:
+    radial-gradient(ellipse 62% 48% at 14% 12%, rgba(56, 189, 248, 0.19), transparent 62%),
+    radial-gradient(ellipse 52% 44% at 86% 24%, rgba(99, 102, 241, 0.17), transparent 60%),
+    radial-gradient(ellipse 60% 42% at 52% 88%, rgba(14, 165, 233, 0.13), transparent 64%),
+    radial-gradient(ellipse 40% 35% at 78% 76%, rgba(245, 158, 11, 0.08), transparent 60%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100svh;
+}
+
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 62% 48% at 14% 12%, rgba(2, 132, 199, 0.14), transparent 62%),
+    radial-gradient(ellipse 52% 44% at 86% 24%, rgba(99, 102, 241, 0.1), transparent 60%),
+    radial-gradient(ellipse 60% 42% at 52% 88%, rgba(14, 165, 233, 0.09), transparent 64%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus ring across all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--atmos-accent);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars for hourly timeline & drawers */
+.atmos-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--atmos-border-strong) transparent;
+}
+.atmos-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.atmos-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.atmos-scroll::-webkit-scrollbar-thumb {
+  background: var(--atmos-border-strong);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* True iPhone Liquid Glass surfaces — translucent refraction over ambient sky light */
+.atmos-panel {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(13, 24, 42, 0.52) 48%,
+    rgba(9, 18, 32, 0.62) 100%
+  );
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.28);
+  border-left-color: rgba(255, 255, 255, 0.2);
+  border-radius: 1.375rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 44px rgba(0, 0, 0, 0.34);
+  transition:
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] .atmos-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(241, 247, 253, 0.66) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 14px 34px rgba(15, 29, 48, 0.09);
+}
+
+.atmos-panel-subtle {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(19, 34, 58, 0.44) 100%
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  border-radius: 1rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 18px rgba(0, 0, 0, 0.18);
+  transition:
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atmos-panel-subtle:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+[data-theme="light"] .atmos-panel-subtle {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(232, 241, 250, 0.58) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 16px rgba(15, 29, 48, 0.06);
+}
+
+/* Global tactile iOS-style button press & smooth hover transition */
+button,
+[role="button"],
+a {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:not(:disabled):hover,
+[role="button"]:not([aria-disabled="true"]):hover {
+  transform: translateY(-0.5px);
+}
+
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active {
+  transform: scale(0.955);
+}
+
+/* Subtle glass tap ripple injected by LiquidGlassInteractions */
+.atmos-tap-ripple {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(56, 189, 248, 0.24) 44%,
+    rgba(56, 189, 248, 0) 72%
+  );
+  animation: atmos-ripple-expand 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  z-index: 60;
+}
+
+@keyframes atmos-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.12);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* MapLibre popup styling matching ATMOS theme */
+.maplibregl-popup-content {
+  background: var(--atmos-elevated) !important;
+  color: var(--atmos-text) !important;
+  border: 1px solid var(--atmos-border-strong) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32) !important;
+  padding: 0.75rem 0.9rem !important;
+  font-family: var(--font-sans) !important;
+}
+.maplibregl-popup-tip {
+  border-top-color: var(--atmos-elevated) !important;
+  border-bottom-color: var(--atmos-elevated) !important;
+}
+.maplibregl-ctrl-group {
+  background: var(--atmos-surface) !important;
+  border: 1px solid var(--atmos-border-strong) !important;
+  border-radius: 0.625rem !important;
+  overflow: hidden;
+}
+.maplibregl-ctrl-group button {
+  background-color: transparent !important;
+  color: var(--atmos-text) !important;
+  border-color: var(--atmos-border) !important;
+}
+.maplibregl-ctrl-icon {
+  filter: invert(0.85);
+}
+[data-theme="light"] .maplibregl-ctrl-icon {
+  filter: none;
+}
+.maplibregl-ctrl-attrib {
+  background: var(--atmos-surface) !important;
+  color: var(--atmos-text-muted) !important;
+  border: 1px solid var(--atmos-border-strong) !important;
+  border-radius: 0.5rem !important;
+  font-size: 10px !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--atmos-text-secondary) !important;
+}
+.maplibregl-ctrl-attrib-button {
+  background-color: transparent !important;
+  filter: invert(0.8);
+}
+[data-theme="light"] .maplibregl-ctrl-attrib-button {
+  filter: none;
+}
